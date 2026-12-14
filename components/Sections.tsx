@@ -179,13 +179,22 @@ export function NewsCard({ lang, large = false }: { lang: Lang; large?: boolean 
     new Date(`${d}T12:00:00`).toLocaleDateString(lang === "en" ? "en-US" : "es-US", { year: "numeric", month: "long", day: "numeric" });
   return (
     <article className={`grid overflow-hidden bg-white shadow-[0_30px_80px_-40px_rgba(17,19,21,0.35)] ${large ? "lg:grid-cols-[1fr_1.2fr]" : "md:grid-cols-[0.9fr_1.1fr]"}`}>
-      <div className="blueprint-dark relative flex min-h-64 flex-col justify-between bg-obsidian p-8 text-white">
-        <p className="eyebrow">{ui.news.label}</p>
-        <div>
+      <div className="blueprint-dark relative flex min-h-72 flex-col justify-between overflow-hidden bg-obsidian p-8 text-white">
+        {n.image && (
+          <>
+            <Image src={n.image} alt={t(n.imageAlt, lang)} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+            <span className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-obsidian/50" />
+            <span className="absolute bottom-3 right-4 text-[10px] uppercase tracking-[0.15em] text-white/60">
+              {lang === "en" ? "Image" : "Imagen"}: {n.imageCredit}
+            </span>
+          </>
+        )}
+        <p className="eyebrow relative">{ui.news.label}</p>
+        <div className="relative">
           <p className="font-display text-4xl font-bold tracking-tight md:text-5xl">News 4</p>
           <p className="font-display text-xl text-white/60">&amp; Fox 11</p>
         </div>
-        <MountainLine className="absolute inset-x-0 bottom-0 h-16 w-full text-copper/25" />
+        {!n.image && <MountainLine className="absolute inset-x-0 bottom-0 h-16 w-full text-copper/25" />}
       </div>
       <div className="p-8 md:p-12">
         <p className="text-xs uppercase tracking-[0.18em] text-slate/70">

@@ -9,7 +9,12 @@ export const news = [
     published: "2025-12-22",
     updated: "2025-12-23",
     url: "https://mynews4.com/news/local/construction-resumes-on-reno-home-nearly-18-months-after-fire-blaze-damonte-ranch-burned-permit-blaze-safety-red-tag-city-delay",
-    image: null as string | null, // add an approved article image to /public/images/news/ if licensed
+    image: "/images/news/damonte-ranch-fire-rebuild.webp" as string | null, // still from the News 4 & Fox 11 report
+    imageAlt: {
+      en: "Fire-damaged Reno home with a High Sierra Innovation sign posted on the boarded-up garage",
+      es: "Casa dañada por incendio en Reno con un letrero de High Sierra Innovation en el garaje tapiado",
+    } as L,
+    imageCredit: "News 4 & Fox 11",
     summary: {
       en: "News 4 & Fox 11 reported on construction resuming at a fire-damaged home in Reno's Damonte Ranch neighborhood after a lengthy period of delays and permit-related issues. High Sierra Innovation participated in the construction work on the home.",
       es: "News 4 y Fox 11 informaron sobre la reanudación de la construcción de una casa dañada por un incendio en el vecindario Damonte Ranch de Reno, tras un largo periodo de retrasos y problemas de permisos. High Sierra Innovation participó en los trabajos de construcción de la vivienda.",
